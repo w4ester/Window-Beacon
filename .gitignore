@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+env/
+
+# SQLite
+*.db
+
+# Twilio credentials
+.env
+twilio_credentials.json
+*_credentials.json
+*.key.json
+
+# Beacon state
+beacon_state.json
+
+# CircuitPython
+.Trashes
+.fseventsd
+.metadata_never_index
+CIRCUITPY_BOOT_OUTPUT
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
