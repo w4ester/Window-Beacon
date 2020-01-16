@@ -1,7 +1,7 @@
 """
 Window-Beacon
-Trying a more orange-red amber. Want something that
-looks warm and inviting from the street.
+Warm amber -- 255,140,0 feels right. Not red-hot,
+not pale yellow. Like a candle.
 """
 
 import time
@@ -11,16 +11,20 @@ import neopixel
 
 pixels = neopixel.NeoPixel(board.NEOPIXEL, 10, brightness=0.3, auto_write=False)
 
-# Orange-red -- more aggressive
-AMBER = (255, 60, 0)
+# This is the one -- warm amber like a candle
+AMBER = (255, 140, 0)
+DIM_AMBER = (80, 40, 0)
+
+def amber_pulse(frame):
+    t = (math.sin(frame * 0.05) + 1) / 2
+    r = int(DIM_AMBER[0] + (AMBER[0] - DIM_AMBER[0]) * t)
+    g = int(DIM_AMBER[1] + (AMBER[1] - DIM_AMBER[1]) * t)
+    b = int(DIM_AMBER[2] + (AMBER[2] - DIM_AMBER[2]) * t)
+    pixels.fill((r, g, b))
 
 frame = 0
 while True:
-    t = (math.sin(frame * 0.05) + 1) / 2
-    r = int(AMBER[0] * t)
-    g = int(AMBER[1] * t)
-    b = int(AMBER[2] * t)
-    pixels.fill((r, g, b))
+    amber_pulse(frame)
     pixels.show()
     frame += 1
     time.sleep(0.05)
