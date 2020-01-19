@@ -32,7 +32,7 @@ def amber_pulse(frame):
     pixels.fill(_lerp(DIM_AMBER, AMBER, t))
 
 def heartbeat(frame):
-    cycle = frame % 40
+    cycle = frame % 20
     if cycle < 4:
         pixels.fill(_lerp(DIM_AMBER, WARM_AMBER, cycle/4))
     elif cycle < 8:
