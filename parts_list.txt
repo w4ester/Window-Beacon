@@ -1,0 +1,20 @@
+Window-Beacon Parts List
+========================
+
+Per-beacon unit:
+
+  Item                              Qty   Price   Notes
+  ----                              ---   -----   -----
+  Adafruit Circuit Playground       1     $24.95  The CPX
+    Express
+  USB cable (micro-B to A)          1     $3.00   Data cable, not charge-only
+
+  Per-beacon total:                       $27.95
+
+Server:
+
+  Raspberry Pi 3B+ or 4             1     $35.00
+  MicroSD card (8GB+)               1     $6.00
+  Pi power supply                   1     $8.00
+
+  Server total:                           $49.00
