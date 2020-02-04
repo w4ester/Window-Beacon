@@ -1,0 +1,58 @@
+"""
+Database Models
+SQLite storage for households and check-ins.
+"""
+
+import sqlite3
+import os
+
+DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'beacon.db')
+
+class Database:
+
+    def __init__(self, db_path=DB_PATH):
+        self.db_path = db_path
+        self._init_db()
+
+    def _init_db(self):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS households (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                phone TEXT NOT NULL UNIQUE,
+                active INTEGER DEFAULT 1,
+                created TEXT
+            )
+        ''')
+        conn.execute('''
+            CREATE TABLE IF NOT EXISTS checkins (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                household_id INTEGER,
+                response TEXT,
+                timestamp REAL,
+                created TEXT,
+                FOREIGN KEY (household_id) REFERENCES households(id)
+            )
+        ''')
+        conn.commit()
+        conn.close()
+
+    def add_household(self, name, phone):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute('INSERT OR IGNORE INTO households (name, phone) VALUES (?, ?)', (name, phone))
+        conn.commit()
+        conn.close()
+
+    def get_households(self):
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute('SELECT * FROM households ORDER BY name').fetchall()
+        conn.close()
+        return [dict(r) for r in rows]
+
+    def count_households(self):
+        conn = sqlite3.connect(self.db_path)
+        count = conn.execute('SELECT COUNT(*) FROM households').fetchone()[0]
+        conn.close()
+        return count
