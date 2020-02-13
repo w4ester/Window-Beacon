@@ -1,9 +1,10 @@
 """
-SMS Handler -- first test
-Send a simple SMS through Twilio.
+SMS Handler
+Send and receive messages through Twilio.
 """
 
 from twilio.rest import Client
+from twilio.twiml.messaging_response import MessagingResponse
 
 class SMSHandler:
 
@@ -19,3 +20,8 @@ class SMSHandler:
         )
         print(f"  SMS sent: {message.sid}")
         return message
+
+    def twiml_response(self, message):
+        resp = MessagingResponse()
+        resp.message(message)
+        return str(resp)
