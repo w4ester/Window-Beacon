@@ -2,8 +2,12 @@
 
 ## February 15, 2020
 
-Webhook is not receiving any requests from Twilio.
-Set the webhook URL to localhost:5000/sms/webhook.
-Obviously that does not work -- Twilio cannot reach localhost.
+Problem: webhook not receiving requests.
+Tried localhost -- does not work (of course).
 
-Trying ngrok next.
+Fix: installed ngrok, created tunnel to localhost:5000.
+Updated Twilio console with ngrok URL.
+Webhook is now receiving messages.
+
+Note: ngrok URL changes on restart. Have to update
+Twilio console every time. Annoying but works.
