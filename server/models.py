@@ -56,3 +56,10 @@ class Database:
         count = conn.execute('SELECT COUNT(*) FROM households').fetchone()[0]
         conn.close()
         return count
+
+    def get_household_by_phone(self, phone):
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        row = conn.execute('SELECT * FROM households WHERE phone = ?', (phone,)).fetchone()
+        conn.close()
+        return dict(row) if row else None
