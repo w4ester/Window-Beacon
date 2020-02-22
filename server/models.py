@@ -63,3 +63,14 @@ class Database:
         row = conn.execute('SELECT * FROM households WHERE phone = ?', (phone,)).fetchone()
         conn.close()
         return dict(row) if row else None
+
+    def record_checkin(self, household_id, response_text):
+        import time
+        from datetime import datetime
+        conn = sqlite3.connect(self.db_path)
+        conn.execute(
+            'INSERT INTO checkins (household_id, response, timestamp, created) VALUES (?, ?, ?, ?)',
+            (household_id, response_text, time.time(), datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+        )
+        conn.commit()
+        conn.close()

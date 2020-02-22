@@ -1,6 +1,6 @@
 """
 Window-Beacon Server
-Flask + Twilio webhook with household registration.
+Check-in flow: reply HERE to confirm presence.
 """
 
 import argparse
@@ -12,9 +12,15 @@ from config import Config
 app = Flask(__name__)
 db = Database()
 
+CONFIRMATIONS = [
+    "Got it. Your beacon is glowing.",
+    "Noted -- light is on for you today.",
+    "You are here. Your neighbors can see.",
+]
+
 @app.route('/')
 def index():
-    return f"Window-Beacon server. {db.count_households()} households registered."
+    return f"Window-Beacon server. {db.count_households()} households."
 
 @app.route('/sms/webhook', methods=['POST'])
 def sms_webhook():
@@ -23,14 +29,20 @@ def sms_webhook():
     print(f"  SMS from {from_number}: {body}")
 
     sms = SMSHandler(Config.TWILIO_SID, Config.TWILIO_TOKEN, Config.TWILIO_NUMBER)
-
     household = db.get_household_by_phone(from_number)
+
     if household is None:
         if body.upper() == 'SETUP':
             return sms.twiml_response("Welcome to Window-Beacon. Ask your coordinator to add your number.")
         return sms.twiml_response("This number is not registered. Text SETUP to learn more.")
 
-    return sms.twiml_response(f"Hi {household['name']}. Check-in system coming soon.")
+    upper = body.upper().strip()
+    if upper in ('HERE', 'OK', 'YEP', 'HI', 'PRESENT'):
+        import time, random
+        db.record_checkin(household['id'], body)
+        return sms.twiml_response(random.choice(CONFIRMATIONS))
+
+    return sms.twiml_response(f"Hi {household['name']}. Reply HERE to check in.")
 
 def main():
     parser = argparse.ArgumentParser(description='Window-Beacon Server')
