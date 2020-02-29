@@ -1,0 +1,20 @@
+Window-Beacon Build Guide
+=========================
+
+STEP 1: SET UP THE CPX
+-----------------------
+1. Connect CPX to computer via USB
+2. Copy code.py and animations.py to CIRCUITPY drive
+3. CPX should start pulsing amber
+
+STEP 2: SET UP THE PI
+-----------------------
+1. Install Python 3 and pip
+2. pip install flask twilio pyserial
+3. Set Twilio env vars
+4. python server/app.py
+
+STEP 3: CONNECT CPX TO PI
+--------------------------
+Plug CPX into Pi USB port.
+Server detects it automatically.
