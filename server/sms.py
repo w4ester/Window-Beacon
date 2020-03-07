@@ -1,10 +1,17 @@
 """
 SMS Handler
-Send and receive messages through Twilio.
+Send reminders and receive check-ins through Twilio.
 """
 
+import time
+import random
 from twilio.rest import Client
 from twilio.twiml.messaging_response import MessagingResponse
+
+MORNING_TEMPLATES = [
+    "Good morning {name}. Reply HERE if you are around today.",
+    "Morning {name}. Text HERE to light your beacon.",
+]
 
 class SMSHandler:
 
@@ -12,14 +19,15 @@ class SMSHandler:
         self.client = Client(account_sid, auth_token)
         self.from_number = from_number
 
-    def send_message(self, to_number, body):
-        message = self.client.messages.create(
-            body=body,
-            from_=self.from_number,
-            to=to_number
-        )
-        print(f"  SMS sent: {message.sid}")
-        return message
+    def send_reminder(self, to_number, household_name, time_of_day='morning'):
+        body = random.choice(MORNING_TEMPLATES).format(name=household_name)
+        try:
+            self.client.messages.create(body=body, from_=self.from_number, to=to_number)
+            print(f"  SMS sent to {household_name}")
+            return True
+        except Exception as e:
+            print(f"  SMS failed to {household_name}: {e}")
+            return False
 
     def twiml_response(self, message):
         resp = MessagingResponse()

@@ -74,3 +74,10 @@ class Database:
         )
         conn.commit()
         conn.close()
+
+    def get_active_households(self):
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute('SELECT * FROM households WHERE active = 1 ORDER BY name').fetchall()
+        conn.close()
+        return [dict(r) for r in rows]
