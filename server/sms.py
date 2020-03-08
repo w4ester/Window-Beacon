@@ -13,6 +13,17 @@ MORNING_TEMPLATES = [
     "Morning {name}. Text HERE to light your beacon.",
 ]
 
+EVENING_TEMPLATES = [
+    "Evening check-in, {name}. Reply HERE if you are home tonight.",
+    "Hi {name}. Text HERE to keep your beacon on this evening.",
+]
+
+CONFIRMATIONS = [
+    "Got it. Your beacon is glowing.",
+    "Noted -- light is on for you today.",
+    "You are here. Your neighbors can see.",
+]
+
 class SMSHandler:
 
     def __init__(self, account_sid, auth_token, from_number):
@@ -20,7 +31,10 @@ class SMSHandler:
         self.from_number = from_number
 
     def send_reminder(self, to_number, household_name, time_of_day='morning'):
-        body = random.choice(MORNING_TEMPLATES).format(name=household_name)
+        if time_of_day == 'evening':
+            body = random.choice(EVENING_TEMPLATES).format(name=household_name)
+        else:
+            body = random.choice(MORNING_TEMPLATES).format(name=household_name)
         try:
             self.client.messages.create(body=body, from_=self.from_number, to=to_number)
             print(f"  SMS sent to {household_name}")
@@ -28,6 +42,9 @@ class SMSHandler:
         except Exception as e:
             print(f"  SMS failed to {household_name}: {e}")
             return False
+
+    def get_confirmation(self, household_name):
+        return random.choice(CONFIRMATIONS)
 
     def twiml_response(self, message):
         resp = MessagingResponse()
