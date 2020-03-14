@@ -8,4 +8,5 @@ class DashboardHelper:
 
     def get_stats(self):
         total = self.db.count_households()
-        return {'total_households': total, 'checked_in': 0, 'participation_pct': 0}
+        active = len(self.db.get_active_households())
+        return {'total_households': total, 'total_active': active, 'checked_in': 0, 'participation_pct': 0}
