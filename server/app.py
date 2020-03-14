@@ -1,26 +1,27 @@
 """
 Window-Beacon Server
-Check-in flow: reply HERE to confirm presence.
+Now with dashboard.
 """
 
 import argparse
-from flask import Flask, request
+from flask import Flask, request, render_template
 from sms import SMSHandler
 from models import Database
 from config import Config
+from beacon_manager import BeaconManager
+from dashboard import DashboardHelper
+import random
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='../web/templates', static_folder='../web/static')
 db = Database()
-
-CONFIRMATIONS = [
-    "Got it. Your beacon is glowing.",
-    "Noted -- light is on for you today.",
-    "You are here. Your neighbors can see.",
-]
+beacons = BeaconManager()
+dash = DashboardHelper(db)
 
 @app.route('/')
 def index():
-    return f"Window-Beacon server. {db.count_households()} households."
+    stats = dash.get_stats()
+    households = db.get_households()
+    return render_template('dashboard.html', stats=stats, households=households)
 
 @app.route('/sms/webhook', methods=['POST'])
 def sms_webhook():
@@ -36,28 +37,32 @@ def sms_webhook():
             return sms.twiml_response("Welcome to Window-Beacon. Ask your coordinator to add your number.")
         return sms.twiml_response("This number is not registered. Text SETUP to learn more.")
 
-    upper = body.upper().strip()
-    if upper in ('HERE', 'OK', 'YEP', 'HI', 'PRESENT'):
-        import time, random
+    if body.upper().strip() in ('HERE', 'OK', 'YEP', 'HI', 'PRESENT'):
         db.record_checkin(household['id'], body)
-        return sms.twiml_response(random.choice(CONFIRMATIONS))
+        beacons.notify_checkin(household.get('beacon_id'))
+        return sms.twiml_response(sms.get_confirmation(household['name']))
 
     return sms.twiml_response(f"Hi {household['name']}. Reply HERE to check in.")
 
 def main():
     parser = argparse.ArgumentParser(description='Window-Beacon Server')
     parser.add_argument('--port', type=int, default=5000)
+    parser.add_argument('--debug', action='store_true')
     args = parser.parse_args()
+
+    beacons.scan_ports()
 
     print()
     print("=" * 50)
-    print("  Window-Beacon Server")
+    print("  Window-Beacon")
     print("=" * 50)
     print(f"  Port: {args.port}")
     print(f"  Households: {db.count_households()}")
+    print(f"  Beacons: {beacons.count_active()}")
+    print(f"  Dashboard: http://localhost:{args.port}/")
     print("=" * 50)
 
-    app.run(host='0.0.0.0', port=args.port)
+    app.run(host='0.0.0.0', port=args.port, debug=args.debug)
 
 if __name__ == '__main__':
     main()
