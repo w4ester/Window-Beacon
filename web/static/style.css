@@ -1,0 +1,26 @@
+/* Window-Beacon -- dark theme, amber accents */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #1a1a1a;
+    color: #e0d5c8;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+}
+
+.container { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
+
+h1 { color: #ff8c00; font-size: 1.8em; }
+h2 { color: #cc7000; font-size: 1.2em; margin-top: 30px; margin-bottom: 15px; }
+
+.subtitle { color: #8a7d70; margin-bottom: 25px; }
+
+.stats-row { display: flex; gap: 15px; margin-bottom: 20px; }
+.stat-card { flex: 1; background: #252525; border: 1px solid #333; border-radius: 8px; padding: 20px; text-align: center; }
+.stat-number { font-size: 2em; font-weight: bold; }
+.stat-number.amber { color: #ff8c00; }
+.stat-label { font-size: 0.85em; color: #8a7d70; }
+
+.beacon-dot { background: #252525; border: 1px solid #333; border-radius: 8px; padding: 10px 15px; margin: 5px 0; }
+.beacon-dot.active { border-left: 3px solid #ff8c00; }
