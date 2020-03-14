@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Window-Beacon</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Window-Beacon</h1>
+        <p class="subtitle">Neighborhood presence status</p>
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number amber">{{ stats.checked_in }}</div>
+                <div class="stat-label">checked in today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_households }}</div>
+                <div class="stat-label">households</div>
+            </div>
+        </div>
+        <h2>Households</h2>
+        {% for h in households %}
+        <div class="beacon-dot active">{{ h.name }}</div>
+        {% endfor %}
+    </div>
+</body>
+</html>
