@@ -35,6 +35,7 @@ def sms_webhook():
     if household is None:
         if body.upper() == 'SETUP':
             return sms.twiml_response("Welcome to Window-Beacon. Ask your coordinator to add your number.")
+        print(f"  Unknown number: {from_number}")
         return sms.twiml_response("This number is not registered. Text SETUP to learn more.")
 
     if body.upper().strip() in ('HERE', 'OK', 'YEP', 'HI', 'PRESENT'):
