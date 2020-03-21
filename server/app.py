@@ -67,3 +67,17 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+@app.route('/admin')
+def admin():
+    households = db.get_households()
+    return render_template('admin.html', households=households)
+
+@app.route('/admin/add', methods=['POST'])
+def admin_add():
+    name = request.form.get('name', '').strip()
+    phone = request.form.get('phone', '').strip()
+    if name and phone:
+        db.add_household(name, phone)
+    from flask import redirect, url_for
+    return redirect(url_for('admin'))
