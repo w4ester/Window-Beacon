@@ -27,7 +27,6 @@ def index():
 def sms_webhook():
     from_number = request.form.get('From', '')
     body = request.form.get('Body', '').strip()
-    print(f"  ===== INCOMING SMS =====")
     print(f"  SMS from {from_number}: {body}")
 
     sms = SMSHandler(Config.TWILIO_SID, Config.TWILIO_TOKEN, Config.TWILIO_NUMBER)
