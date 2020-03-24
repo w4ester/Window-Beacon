@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Window-Beacon Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Window-Beacon Admin</h1>
+        <h2>Add Household</h2>
+        <form action="/admin/add" method="post" class="add-form">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="phone" placeholder="+1234567890" required>
+            <button type="submit" class="btn">Add</button>
+        </form>
+        <h2>Households ({{ households|length }})</h2>
+        {% for h in households %}
+        <div class="household-item">
+            <span class="household-name">{{ h.name }}</span>
+            <span class="household-phone">{{ h.phone }}</span>
+        </div>
+        {% endfor %}
+        <div class="footer"><a href="/">Dashboard</a></div>
+    </div>
+</body>
+</html>
