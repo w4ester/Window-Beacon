@@ -16,13 +16,34 @@
             </div>
             <div class="stat-card">
                 <div class="stat-number">{{ stats.total_active }}</div>
-                <div class="stat-label">households</div>
+                <div class="stat-label">active households</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.participation_pct }}%</div>
+                <div class="stat-label">participation</div>
             </div>
         </div>
-        <h2>Households</h2>
-        {% for h in households %}
-        <div class="beacon-dot active">{{ h.name }}</div>
-        {% endfor %}
+        <h2>Beacons</h2>
+        <div class="beacon-grid">
+            {% for h in households %}
+            <div class="beacon-dot {% if h.active %}active{% else %}idle{% endif %}">
+                <span class="beacon-name">{{ h.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <h2>Recent Check-ins</h2>
+        <div class="checkin-list">
+            {% for c in checkins %}
+            <div class="checkin-item">
+                <span class="checkin-name">{{ c.household_name }}</span>
+                <span class="checkin-time">{{ c.created }}</span>
+            </div>
+            {% endfor %}
+            {% if not checkins %}
+            <div class="checkin-item empty">No check-ins yet today.</div>
+            {% endif %}
+        </div>
+        <div class="footer"><a href="/admin">Admin</a></div>
     </div>
 </body>
 </html>
