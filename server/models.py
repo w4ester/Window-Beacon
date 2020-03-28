@@ -81,3 +81,14 @@ class Database:
         rows = conn.execute('SELECT * FROM households WHERE active = 1 ORDER BY name').fetchall()
         conn.close()
         return [dict(r) for r in rows]
+
+    def get_recent_checkins(self, limit=20):
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute('''
+            SELECT c.*, h.name as household_name
+            FROM checkins c JOIN households h ON c.household_id = h.id
+            ORDER BY c.timestamp DESC LIMIT ?
+        ''', (limit,)).fetchall()
+        conn.close()
+        return [dict(r) for r in rows]
