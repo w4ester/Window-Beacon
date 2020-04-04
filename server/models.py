@@ -92,3 +92,15 @@ class Database:
         ''', (limit,)).fetchall()
         conn.close()
         return [dict(r) for r in rows]
+
+    def opt_out_household(self, household_id):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute('UPDATE households SET opted_out = 1 WHERE id = ?', (household_id,))
+        conn.commit()
+        conn.close()
+
+    def opt_in_household(self, household_id):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute('UPDATE households SET opted_out = 0 WHERE id = ?', (household_id,))
+        conn.commit()
+        conn.close()
