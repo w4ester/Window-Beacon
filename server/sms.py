@@ -8,9 +8,18 @@ import random
 from twilio.rest import Client
 from twilio.twiml.messaging_response import MessagingResponse
 
+CONFIRMATIONS = [
+    "Got it. Your beacon is glowing.",
+    "Noted -- light is on for you today.",
+    "You are here. Your neighbors can see.",
+    "Beacon active. Thank you for checking in.",
+    "Light is on. Someone sees you today.",
+]
+
 MORNING_TEMPLATES = [
     "Good morning {name}. Reply HERE if you are around today.",
     "Morning {name}. Text HERE to light your beacon.",
+    "Hi {name}. Reply HERE and your window will glow for the neighborhood.",
 ]
 
 EVENING_TEMPLATES = [
@@ -18,17 +27,12 @@ EVENING_TEMPLATES = [
     "Hi {name}. Text HERE to keep your beacon on this evening.",
 ]
 
-CONFIRMATIONS = [
-    "Got it. Your beacon is glowing.",
-    "Noted -- light is on for you today.",
-    "You are here. Your neighbors can see.",
-]
-
 class SMSHandler:
 
     def __init__(self, account_sid, auth_token, from_number):
         self.client = Client(account_sid, auth_token)
         self.from_number = from_number
+        self.last_send_time = 0
 
     def send_reminder(self, to_number, household_name, time_of_day='morning'):
         if time_of_day == 'evening':
