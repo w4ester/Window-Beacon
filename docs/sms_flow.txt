@@ -1,0 +1,92 @@
+SMS Check-in Flow
+=================
+
+The simplest possible conversational interface.
+One text out, one text back.
+
+
+DAILY FLOW
+----------
+
+8:00 AM  -- Server sends morning reminder to all active households
+             "Good morning [name]. Reply HERE if you are around today."
+
+             Household replies: HERE (or OK, YEP, HI, PRESENT)
+
+             Server responds: "Got it. Your beacon is glowing."
+             Server sends CHECKIN command to their CPX beacon.
+             Beacon switches to heartbeat mode for 10 seconds.
+
+6:00 PM  -- Server sends evening reminder
+             "Evening check-in, [name]. Reply HERE if you are home tonight."
+
+             Same flow as morning.
+
+8:30 PM  -- Server sends daily summary to all households
+             "Today 12 of 15 households checked in.
+              Thank you [name] for being part of this."
+
+
+REGISTRATION
+------------
+
+New number texts anything:
+  Server: "This number is not registered with Window-Beacon.
+           Text SETUP to learn more."
+
+New number texts SETUP:
+  Server: "Welcome to Window-Beacon. Ask your neighborhood
+           coordinator to add your number."
+
+Admin adds number via web interface (/admin).
+
+
+OPT-OUT
+-------
+
+Household texts STOP:
+  Twilio handles the automatic opt-out.
+  Server marks household as opted_out.
+  No more reminders sent.
+
+Household texts JOIN (after opting out):
+  Server: "Welcome back, [name]. You will receive
+           check-in reminders again."
+  Server marks household as opted back in.
+
+
+QUIET HOURS
+-----------
+
+No outgoing SMS between 9pm and 7am.
+Learned this the hard way when someone replied
+at 2am and got an immediate confirmation text.
+
+Quiet hours apply to server-initiated messages only.
+If someone texts at 2am, they still get a response
+(the webhook fires regardless).
+
+
+RATE LIMITING
+-------------
+
+2-second delay between outgoing messages.
+With 15 households, the full morning batch takes
+30 seconds. That is fine.
+
+See experiments/sms_rate_limit_log.md for the full story.
+
+
+RESPONSES
+---------
+
+Check-in confirmations rotate through 5 messages:
+  1. "Got it. Your beacon is glowing."
+  2. "Noted -- light is on for you today."
+  3. "You are here. Your neighbors can see."
+  4. "Beacon active. Thank you for checking in."
+  5. "Light is on. Someone sees you today."
+
+This prevents the bot from feeling robotic.
+Five is enough variety that you do not see the
+same message two days in a row.
