@@ -104,3 +104,12 @@ class Database:
         conn.execute('UPDATE households SET opted_out = 0 WHERE id = ?', (household_id,))
         conn.commit()
         conn.close()
+
+    def get_today_stats(self):
+        from datetime import datetime
+        conn = sqlite3.connect(self.db_path)
+        today = datetime.now().strftime('%Y-%m-%d')
+        total = conn.execute('SELECT COUNT(*) FROM households WHERE active = 1').fetchone()[0]
+        checked = conn.execute("SELECT COUNT(DISTINCT household_id) FROM checkins WHERE created LIKE ?", (f"{today}%",)).fetchone()[0]
+        conn.close()
+        return {'checked_in': checked, 'total': total, 'date': today}
