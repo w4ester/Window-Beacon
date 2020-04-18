@@ -33,8 +33,9 @@ class SMSHandler:
         self.client = Client(account_sid, auth_token)
         self.from_number = from_number
         self.last_send_time = 0
+        self.send_count = 0
 
-    def send_reminder(self, to_number, household_name, time_of_day='morning'):
+    def send_reminder_old(self, to_number, household_name, time_of_day='morning'):
         if time_of_day == 'evening':
             body = random.choice(EVENING_TEMPLATES).format(name=household_name)
         else:
@@ -54,3 +55,26 @@ class SMSHandler:
         resp = MessagingResponse()
         resp.message(message)
         return str(resp)
+
+    def _rate_limit(self):
+        """Wait if sending too fast."""
+        SEND_DELAY = 2.0
+        elapsed = time.time() - self.last_send_time
+        if elapsed < SEND_DELAY:
+            time.sleep(SEND_DELAY - elapsed)
+        self.last_send_time = time.time()
+
+    def send_reminder(self, to_number, household_name, time_of_day='morning'):
+        self._rate_limit()
+        if time_of_day == 'evening':
+            body = random.choice(EVENING_TEMPLATES).format(name=household_name)
+        else:
+            body = random.choice(MORNING_TEMPLATES).format(name=household_name)
+        try:
+            self.client.messages.create(body=body, from_=self.from_number, to=to_number)
+            self.send_count += 1
+            print(f"  SMS sent to {household_name}")
+            return True
+        except Exception as e:
+            print(f"  SMS failed to {household_name}: {e}")
+            return False
