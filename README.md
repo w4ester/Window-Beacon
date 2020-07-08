@@ -1,6 +1,6 @@
 # Window-Beacon
 
-Windowsill presence beacon concept.
+Community presence signaling system. Circuit Playground Express
+beacons in windowsills pulse amber to signal "I am here."
 
-CPX + NeoPixels in the window. Amber pulse to signal
-"I am here." Still figuring out the details.
+Work in progress.
