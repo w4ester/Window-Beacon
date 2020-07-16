@@ -9,3 +9,18 @@ In early 2020 physical proximity collapsed overnight. Neighbors who used to see 
 Window-Beacon puts a soft amber glow in your windowsill that says one thing: I am here. You are not alone.
 
 The tech is simple on purpose. An SMS check-in and a pulsing light. That is it.
+
+## How It Works
+
+### The Flow
+
+1. **Morning reminder** -- Server sends SMS: "Good morning [name]. Reply HERE if you are around today."
+2. **Check-in** -- Household replies: "HERE" (or OK, YEP, HI, PRESENT)
+3. **Beacon activates** -- Server sends CHECKIN command to CPX. NeoPixels pulse amber heartbeat.
+4. **Confirmation** -- Server responds: "Got it. Your beacon is glowing."
+5. **Evening repeat** -- Same flow at 6pm.
+6. **Daily summary** -- "Today 12 of 15 households checked in."
+
+### The SMS System
+
+The simplest possible conversational interface -- one text out, one text back. Works on flip phones, feature phones, any phone. No app to install. No account to create.
