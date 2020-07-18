@@ -24,3 +24,25 @@ The tech is simple on purpose. An SMS check-in and a pulsing light. That is it.
 ### The SMS System
 
 The simplest possible conversational interface -- one text out, one text back. Works on flip phones, feature phones, any phone. No app to install. No account to create.
+
+## Project Structure
+
+```
+beacon/
+  code.py              CircuitPython main -- amber pulse, heartbeat, serial listener
+  animations.py        NeoPixel animation helpers
+  boot.py              Renames CIRCUITPY drive to BEACON
+
+server/
+  app.py               Flask server -- routes, startup, shutdown
+  sms.py               Twilio SMS -- send reminders, receive check-ins
+  scheduler.py         APScheduler -- morning and evening reminders
+  beacon_manager.py    Serial communication with CPX beacons
+  models.py            SQLite -- households, check-ins, SMS log
+  config.py            Twilio credentials from env vars
+  dashboard.py         Dashboard data helpers
+
+web/
+  templates/           Dashboard and admin HTML
+  static/              Dark theme CSS with amber accents
+```
