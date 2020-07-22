@@ -46,3 +46,22 @@ web/
   templates/           Dashboard and admin HTML
   static/              Dark theme CSS with amber accents
 ```
+
+## Hardware
+
+- **Beacon**: Adafruit Circuit Playground Express running CircuitPython 5.x
+- **Server**: Raspberry Pi 3B+ or 4 running Flask
+- **Connection**: USB cable (CPX gets power from Pi)
+
+See parts_list.txt for full BOM. A 10-beacon neighborhood costs about $340 to start.
+
+## Quick Start
+
+```bash
+bash setup_pi.sh
+export TWILIO_ACCOUNT_SID=your_sid
+export TWILIO_AUTH_TOKEN=your_token
+export TWILIO_PHONE_NUMBER=+1234567890
+source venv/bin/activate
+python server/app.py
+```
