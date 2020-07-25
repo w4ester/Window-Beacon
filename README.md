@@ -65,3 +65,10 @@ export TWILIO_PHONE_NUMBER=+1234567890
 source venv/bin/activate
 python server/app.py
 ```
+
+## How It Connects
+
+- **Share-Your-Light** (2018) put NeoPixels on a wearable garment with scrolling messages. Window-Beacon puts NeoPixels in a windowsill with no message at all -- the light itself is the message.
+- **SensorChat-Empathy** (2019) validated emotions before collecting data. Window-Beacon validates presence before asking for anything.
+- **Smart Pillbox** (2017) reminded you to take your medication. Window-Beacon reminds your neighborhood you exist.
+- **wf-chat** (2017) was my first conversational interface. SMS check-in is the simplest possible version -- one question, one answer.
