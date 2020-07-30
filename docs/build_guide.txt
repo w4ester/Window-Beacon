@@ -1,20 +1,107 @@
 Window-Beacon Build Guide
 =========================
 
+A windowsill beacon that pulses amber to signal
+"I am here. You are not alone."
+
+
+WHAT YOU NEED
+-------------
+See parts_list.txt for full list with prices.
+
+Essential:
+  - Adafruit Circuit Playground Express (CPX)
+  - USB cable (micro-B)
+  - Raspberry Pi (any model with USB, 3B+ or 4 preferred)
+  - Power supply for Pi
+  - MicroSD card for Pi (8GB+)
+
+Optional (brighter window display):
+  - NeoPixel strip (30 LED/m, 0.5m length)
+  - JST connector or alligator clips
+
+
 STEP 1: SET UP THE CPX
 -----------------------
-1. Connect CPX to computer via USB
-2. Copy code.py and animations.py to CIRCUITPY drive
-3. CPX should start pulsing amber
+1. Connect CPX to your computer via USB
+2. It should appear as a drive called CIRCUITPY
+3. Copy beacon/code.py to the drive root
+4. Copy beacon/animations.py to the drive root
+5. Copy beacon/boot.py to the drive root (optional -- renames drive to BEACON)
+6. The CPX should start pulsing amber immediately
 
-STEP 2: SET UP THE PI
------------------------
-1. Install Python 3 and pip
-2. pip install flask twilio pyserial
-3. Set Twilio env vars
-4. python server/app.py
+To test without the server:
+  - The beacon runs in "pulse" mode by default
+  - Press button A on the CPX for heartbeat mode
+  - It will return to pulse mode after 10 seconds
+
+Troubleshooting:
+  - If nothing happens, make sure the CPX has CircuitPython 5.x installed
+  - Download from circuitpython.org/board/circuitplayground_express/
+  - Double-click the reset button to enter bootloader mode
+  - Drag the .uf2 file onto the CPLAYBOOT drive
+
+
+STEP 2: SET UP THE PI SERVER
+-----------------------------
+1. Flash Raspberry Pi OS to MicroSD card
+2. Boot the Pi and connect to your network
+3. Run: bash setup_pi.sh
+4. Set Twilio environment variables (see setup_pi.sh)
+5. Run: python server/app.py
+
+The server will:
+  - Scan for connected CPX beacons on USB
+  - Start the SMS reminder scheduler
+  - Serve the dashboard on port 5000
+
 
 STEP 3: CONNECT CPX TO PI
 --------------------------
-Plug CPX into Pi USB port.
-Server detects it automatically.
+1. Plug the CPX into one of the Pi's USB ports
+2. The server should detect it automatically
+3. Check the dashboard -- the beacon should show as "active"
+
+          +---USB---+
+   [CPX] ===cable=== [Pi]
+   (beacon)          (server)
+
+The CPX gets power from the Pi's USB port.
+No separate power supply needed.
+
+
+STEP 4: WINDOWSILL MOUNTING
+-----------------------------
+The beacon needs to be visible from outside.
+
+Simple mount:
+  - Set the CPX face-up on the windowsill
+  - The 10 onboard NeoPixels face upward
+  - At night the amber glow reflects off the glass
+
+Better mount:
+  - Attach a small NeoPixel strip to the window frame
+  - Connect to CPX pin A1
+  - The strip faces outward through the glass
+  - Much brighter and more visible from the street
+
+DO NOT mount with tape directly on glass -- temperature
+changes will unstick it within a week. Use a small shelf
+or bracket.
+
+
+STEP 5: REGISTER HOUSEHOLDS
+-----------------------------
+1. Open the admin page: http://[pi-ip]:5000/admin
+2. Add household name and phone number
+3. They will start receiving check-in reminders at 8am and 6pm
+4. They reply HERE to light their beacon
+
+
+NOTES
+-----
+- The CPX uses about 0.5W when all NeoPixels are at medium brightness
+- A USB battery pack (5000mAh) will run the beacon for about 24 hours
+- But if connected to the Pi, it gets power from USB -- no battery needed
+- The Pi should be plugged in to wall power (not battery)
+- Total power consumption of Pi + CPX: about 4W
