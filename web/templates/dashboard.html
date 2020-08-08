@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Window-Beacon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window-Beacon -- Neighborhood Status</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
         <h1>Window-Beacon</h1>
         <p class="subtitle">Neighborhood presence status</p>
+
         <div class="stats-row">
             <div class="stat-card">
                 <div class="stat-number amber">{{ stats.checked_in }}</div>
@@ -23,27 +25,36 @@
                 <div class="stat-label">participation</div>
             </div>
         </div>
+
         <h2>Beacons</h2>
         <div class="beacon-grid">
-            {% for h in households %}
-            <div class="beacon-dot {% if h.active %}active{% else %}idle{% endif %}">
-                <span class="beacon-name">{{ h.name }}</span>
+            {% for household in households %}
+            <div class="beacon-dot {% if household.opted_out %}offline{% elif household.active %}active{% else %}idle{% endif %}">
+                <span class="beacon-name">{{ household.name }}</span>
             </div>
             {% endfor %}
         </div>
+
         <h2>Recent Check-ins</h2>
         <div class="checkin-list">
-            {% for c in checkins %}
+            {% for checkin in checkins %}
             <div class="checkin-item">
-                <span class="checkin-name">{{ c.household_name }}</span>
-                <span class="checkin-time">{{ c.created }}</span>
+                <span class="checkin-name">{{ checkin.household_name }}</span>
+                <span class="checkin-time">{{ checkin.created }}</span>
+                <span class="checkin-response">{{ checkin.response }}</span>
             </div>
             {% endfor %}
+
             {% if not checkins %}
-            <div class="checkin-item empty">No check-ins yet today.</div>
+            <div class="checkin-item empty">
+                No check-ins yet today. Reminders go out at 8am.
+            </div>
             {% endif %}
         </div>
-        <div class="footer"><a href="/admin">Admin</a></div>
+
+        <div class="footer">
+            <a href="/admin">Admin</a>
+        </div>
     </div>
 </body>
 </html>

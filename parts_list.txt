@@ -5,16 +5,54 @@ Per-beacon unit:
 
   Item                              Qty   Price   Notes
   ----                              ---   -----   -----
-  Adafruit Circuit Playground       1     $24.95  The CPX
+  Adafruit Circuit Playground       1     $24.95  The CPX, not the Bluefruit
     Express
   USB cable (micro-B to A)          1     $3.00   Data cable, not charge-only
+  NeoPixel strip (30/m, 0.5m)      1     $5.00   Optional -- for brighter display
+  Alligator clips                   2     $1.00   To connect strip to CPX (optional)
 
-  Per-beacon total:                       $27.95
+  Per-beacon total:                       $33.95
+  Per-beacon (without strip):             $27.95
 
-Server:
 
-  Raspberry Pi 3B+ or 4             1     $35.00
-  MicroSD card (8GB+)               1     $6.00
-  Pi power supply                   1     $8.00
+Server (one per neighborhood):
 
-  Server total:                           $49.00
+  Item                              Qty   Price   Notes
+  ----                              ---   -----   -----
+  Raspberry Pi 3B+ or 4             1     $35.00  Any model with USB ports
+  MicroSD card (8GB+)               1     $6.00   For Pi OS
+  Pi power supply                   1     $8.00   Official Pi supply recommended
+  USB hub (if >4 beacons)           1     $10.00  Powered hub if many beacons
+
+  Server total:                           $59.00
+
+
+Monthly costs:
+
+  Twilio phone number:                    $1.00/mo
+  Twilio SMS (~100 msgs/day):             ~$0.75/mo
+  Total monthly:                          ~$1.75/mo
+
+
+Example: 10-beacon neighborhood
+
+  10 beacons (without strip):             $279.50
+  1 server:                               $59.00
+  First month Twilio:                     $1.75
+  -----------------------------------------------
+  Total to start:                         $340.25
+  Monthly ongoing:                        $1.75
+
+Compared to: one community bulletin board costs
+about $500 installed and says nothing at night.
+
+
+Sourcing notes:
+
+  - Adafruit ships fast. CPX is almost always in stock.
+  - NeoPixel strips come in different densities.
+    30 LED/m is fine for a window beacon (not a display).
+    60 LED/m is brighter but draws more power.
+  - For classroom or bulk orders, Adafruit offers edu pricing.
+  - The Pi can be any model with USB and ethernet/wifi.
+    A Pi Zero W ($10) would work but only has 1 USB port.

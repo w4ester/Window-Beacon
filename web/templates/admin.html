@@ -2,26 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Window-Beacon Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window-Beacon -- Admin</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div class="container">
         <h1>Window-Beacon Admin</h1>
+
         <h2>Add Household</h2>
         <form action="/admin/add" method="post" class="add-form">
-            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="name" placeholder="Household name" required>
             <input type="text" name="phone" placeholder="+1234567890" required>
             <button type="submit" class="btn">Add</button>
         </form>
+
         <h2>Households ({{ households|length }})</h2>
-        {% for h in households %}
-        <div class="household-item">
-            <span class="household-name">{{ h.name }}</span>
-            <span class="household-phone">{{ h.phone }}</span>
+        <div class="household-list">
+            {% for h in households %}
+            <div class="household-item">
+                <span class="household-name">{{ h.name }}</span>
+                <span class="household-phone">{{ h.phone }}</span>
+                <span class="household-status">
+                    {% if h.opted_out %}
+                    <span class="tag opted-out">opted out</span>
+                    {% elif h.active %}
+                    <span class="tag active">active</span>
+                    {% else %}
+                    <span class="tag inactive">inactive</span>
+                    {% endif %}
+                </span>
+                <form action="/admin/remove/{{ h.id }}" method="post" class="inline-form">
+                    <button type="submit" class="btn btn-small btn-danger">Remove</button>
+                </form>
+            </div>
+            {% endfor %}
         </div>
-        {% endfor %}
-        <div class="footer"><a href="/">Dashboard</a></div>
+
+        <h2>SMS Log (last 50)</h2>
+        <div class="sms-log">
+            {% for entry in sms_log %}
+            <div class="sms-entry">
+                <span class="sms-time">{{ entry.created }}</span>
+                <span class="sms-phone">{{ entry.phone }}</span>
+                <span class="sms-category tag">{{ entry.category }}</span>
+                <span class="sms-in">In: {{ entry.incoming }}</span>
+                <span class="sms-out">Out: {{ entry.outgoing }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer">
+            <a href="/">Dashboard</a>
+        </div>
     </div>
 </body>
 </html>
